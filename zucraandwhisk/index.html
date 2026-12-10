@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zucra & Whisk Café — Not Just Food. A Zucra Mood</title>
+  <meta name="description" content="Artisanal pasta, signature loaded fries, gourmet burgers & specialty coffee in Rawalpindi & Islamabad. Not Just Food. A Zucra Mood." />
+  <meta property="og:title" content="Zucra & Whisk Café" />
+  <meta property="og:description" content="Not Just Food. A Zucra Mood. Boutique café in Rawalpindi & Islamabad." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- RESET & BASE ---------- */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #FDF6EC;
+      --terracotta: #C97B5A;
+      --espresso: #3B2A20;
+      --sage: #8A9A7B;
+      --gold: #D4A574;
+      --cream-dark: #F3E9DA;
+      --shadow: 0 10px 40px rgba(59, 42, 32, 0.08);
+      --shadow-lg: 0 20px 60px rgba(59, 42, 32, 0.14);
+      --radius: 20px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section { padding: 100px 0; }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--espresso);
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--terracotta);
+      font-size: 0.95rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 3rem;
+    }
+
+    /* ---------- PRELOADER ---------- */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--espresso);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+    .loader-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    /* ---------- NAVBAR ---------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.4rem 0;
+      transition: var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(253, 246, 236, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 4px 30px rgba(59, 42, 32, 0.07);
+      padding: 0.9rem 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+    .logo span { color: var(--terracotta); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--espresso);
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--terracotta);
+      transition: width 0.35s ease;
+    }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 0.65rem 1.4rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .nav-cta:hover { background: var(--terracotta); transform: translateY(-2px); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 1001;
+    }
+    .hamburger span {
+      width: 26px;
+      height: 2px;
+      background: var(--espresso);
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--cream) 0%, var(--cream-dark) 100%);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.18) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -15%;
+      left: -10%;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, rgba(201, 123, 90, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: 0;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+      padding-top: 5rem;
+    }
+    .hero-text h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      color: var(--espresso);
+      margin-bottom: 1.2rem;
+    }
+    .hero-text h1 em {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--espresso);
+      opacity: 0.75;
+      max-width: 460px;
+      margin-bottom: 2.2rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--espresso);
+      color: var(--cream);
+      box-shadow: 0 8px 24px rgba(59, 42, 32, 0.25);
+    }
+    .btn-primary:hover { background: var(--terracotta); transform: translateY(-3px); box-shadow: 0 14px 32px rgba(201, 123, 90, 0.35); }
+    .btn-outline {
+      border: 1.5px solid var(--espresso);
+      color: var(--espresso);
+    }
+    .btn-outline:hover { background: var(--espresso); color: var(--cream); transform: translateY(-3px); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-img-wrap {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 4/5;
+      border-radius: 48% 48% 40% 40% / 42% 42% 58% 58%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    .floating-badge {
+      position: absolute;
+      background: var(--cream);
+      border-radius: 50px;
+      padding: 0.7rem 1.3rem;
+      box-shadow: var(--shadow);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 3;
+    }
+    .badge-1 { top: 12%; left: -5%; animation: floatY 5s ease-in-out infinite; }
+    .badge-2 { bottom: 14%; right: -6%; animation: floatY 7s ease-in-out infinite 1s; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+
+    /* floating decorative elements */
+    .float-el {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .float-el.e1 { width: 18px; height: 18px; background: var(--terracotta); top: 20%; left: 8%; animation: floatY 8s ease-in-out infinite; }
+    .float-el.e2 { width: 12px; height: 12px; background: var(--sage); top: 60%; left: 4%; animation: floatY 6s ease-in-out infinite 1.5s; }
+    .float-el.e3 { width: 22px; height: 22px; background: var(--gold); bottom: 18%; right: 8%; animation: floatY 9s ease-in-out infinite 0.8s; }
+    .float-el.e4 { width: 10px; height: 10px; background: var(--terracotta); top: 12%; right: 14%; animation: floatY 7s ease-in-out infinite 2s; }
+
+    /* ---------- ABOUT ---------- */
+    .about { background: var(--cream); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 5/4;
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .about-img:hover img { transform: scale(1.05); }
+
+    .about-text h2 {
+      font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+      margin-bottom: 1.3rem;
+    }
+    .about-text h2 em { color: var(--terracotta); font-style: italic; }
+    .about-text p { color: var(--espresso); opacity: 0.78; margin-bottom: 1.1rem; font-size: 1.02rem; }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat h3 { font-size: 2rem; color: var(--terracotta); }
+    .stat p { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+
+    /* ---------- MENU ---------- */
+    .menu { background: var(--cream-dark); }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .menu-tab {
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--espresso);
+      border: 1.5px solid rgba(59, 42, 32, 0.15);
+      transition: var(--transition);
+    }
+    .menu-tab:hover { border-color: var(--terracotta); color: var(--terracotta); }
+    .menu-tab.active {
+      background: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .menu-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .menu-card.show { opacity: 1; transform: translateY(0); }
+    .menu-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+    .menu-card-img {
+      height: 210px;
+      overflow: hidden;
+    }
+    .menu-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .menu-card:hover .menu-card-img img { transform: scale(1.08); }
+    .menu-card-body { padding: 1.3rem 1.4rem 1.6rem; }
+    .menu-card-body h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+    .menu-card-body p { font-size: 0.85rem; opacity: 0.68; margin-bottom: 0.9rem; min-height: 40px; }
+    .price-row { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-weight: 600; color: var(--terracotta); font-size: 1.05rem; }
+    .menu-order-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--espresso);
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 2px;
+      transition: var(--transition);
+    }
+    .menu-order-btn:hover { color: var(--terracotta); border-color: var(--terracotta); }
+
+    /* ---------- WHY ---------- */
+    .why { background: var(--cream); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+    .why-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--cream-dark);
+      border-radius: var(--radius);
+      transition: var(--transition);
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .why-card.show { opacity: 1; transform: translateY(0); }
+    .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .why-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.3rem;
+      border-radius: 50%;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      box-shadow: 0 6px 18px rgba(59, 42, 32, 0.08);
+    }
+    .why-card h3 { font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .why-card p { font-size: 0.86rem; opacity: 0.7; }
+
+    /* ---------- GALLERY ---------- */
+    .gallery { background: var(--cream-dark); }
+    .gallery-grid {
+      columns: 3;
+      column-gap: 1.2rem;
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.2rem;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img { width: 100%; transition: transform 0.6s ease; }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(59, 42, 32, 0.55), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay span { color: var(--cream); font-size: 0.85rem; font-weight: 500; }
+
+    .gallery-cta { text-align: center; margin-top: 2.5rem; }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .testimonials { background: var(--cream); }
+    .testimonial-slider {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      text-align: center;
+      min-height: 240px;
+    }
+    .testimonial {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    .testimonial.active { opacity: 1; pointer-events: auto; }
+    .testimonial-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      font-style: italic;
+      line-height: 1.5;
+      margin-bottom: 1.6rem;
+      color: var(--espresso);
+    }
+    .testimonial-author { font-weight: 600; font-size: 0.95rem; }
+    .testimonial-role { font-size: 0.8rem; opacity: 0.55; margin-top: 0.2rem; }
+    .slider-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(59, 42, 32, 0.2);
+      transition: var(--transition);
+    }
+    .dot.active { background: var(--terracotta); width: 26px; border-radius: 50px; }
+
+    /* ---------- LOCATIONS ---------- */
+    .locations { background: var(--cream-dark); }
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .location-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    .location-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+    .location-card h3 { font-size: 1.5rem; margin-bottom: 0.3rem; }
+    .location-city {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: var(--terracotta);
+      color: var(--cream);
+      padding: 0.25rem 0.8rem;
+      border-radius: 50px;
+      margin-bottom: 1.3rem;
+      font-weight: 600;
+    }
+    .location-detail {
+      display: flex;
+      gap: 0.8rem;
+      align-items: flex-start;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+    }
+    .location-detail .ico { font-size: 1rem; flex-shrink: 0; }
+    .location-detail p { opacity: 0.75; }
+    .location-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      transition: var(--transition);
+    }
+    .location-btn:hover { gap: 0.8rem; }
+
+    /* ---------- CONTACT ---------- */
+    .contact { background: var(--cream); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-info h2 { font-size: clamp(1.9rem, 3vw, 2.5rem); margin-bottom: 1rem; }
+    .contact-info h2 em { color: var(--terracotta); font-style: italic; }
+    .contact-info p { opacity: 0.75; margin-bottom: 2rem; font-size: 1rem; }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.3rem;
+    }
+    .contact-item .ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item div p:first-child { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.5; }
+    .contact-item div p:last-child { font-weight: 500; font-size: 0.95rem; }
+
+    .contact-form {
+      background: var(--cream-dark);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+      opacity: 0.7;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid rgba(59, 42, 32, 0.12);
+      background: var(--cream);
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--espresso);
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(201, 123, 90, 0.12);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%;
+      padding: 0.95rem;
+      border-radius: 12px;
+      background: var(--espresso);
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: var(--terracotta); transform: translateY(-2px); }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--espresso);
+      color: var(--cream);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .logo { color: var(--cream); font-size: 1.4rem; margin-bottom: 1rem; display: block; }
+    .footer-brand .logo span { color: var(--gold); }
+    .footer-brand p { font-size: 0.88rem; opacity: 0.6; max-width: 280px; margin-bottom: 1.2rem; }
+    .footer-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--gold);
+      transition: var(--transition);
+    }
+    .footer-social:hover { color: var(--cream); }
+
+    .footer-col h4 { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.5; margin-bottom: 1.2rem; font-weight: 600; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.7rem; }
+    .footer-col ul li a { font-size: 0.88rem; opacity: 0.7; transition: var(--transition); }
+    .footer-col ul li a:hover { opacity: 1; color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(253, 246, 236, 0.12);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      opacity: 0.5;
+    }
+
+    /* ---------- BACK TO TOP ---------- */
+    #backToTop {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--espresso);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 900;
+    }
+    #backToTop.visible { opacity: 1; visibility: visible; }
+    #backToTop:hover { background: var(--terracotta); transform: translateY(-4px); }
+
+    /* ---------- SCROLL REVEAL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 992px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2.5rem; }
+      .hero-text h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); }
+      .hero-tagline { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-visual { order: -1; }
+      .hero-img-wrap { max-width: 320px; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .location-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { columns: 2; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: var(--cream);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        box-shadow: -10px 0 40px rgba(59, 42, 32, 0.12);
+        transition: right 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        z-index: 1000;
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1.1rem; }
+      .hamburger { display: flex; }
+      .nav-cta { display: none; }
+      .section { padding: 70px 0; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-stats { gap: 1.8rem; }
+      .floating-badge { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid { columns: 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .contact-form { padding: 1.8rem; }
+      .hero-buttons { flex-direction: column; width: 100%; }
+      .hero-buttons .btn { justify-content: center; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="loader-logo">Zucra &amp; Whisk</div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Zucra <span>&amp;</span> Whisk</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://instagram.com/zucraandwhisk" target="_blank" rel="noopener" class="nav-cta">Instagram</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="float-el e1"></div>
+    <div class="float-el e2"></div>
+    <div class="float-el e3"></div>
+    <div class="float-el e4"></div>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Not Just Food.<br><em>A Zucra Mood.</em></h1>
+        <p class="hero-tagline">Artisanal pasta, signature loaded fries, gourmet burgers &amp; specialty coffee — crafted with love in the heart of Rawalpindi &amp; Islamabad.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">View Menu →</a>
+          <a href="#contact" class="btn btn-outline">Order Now</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80" alt="Zucra & Whisk Café interior" loading="eager" />
+        </div>
+        <div class="floating-badge badge-1"><span class="badge-dot"></span> Fresh Daily</div>
+        <div class="floating-badge badge-2">★ 4.9 Rated</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80" alt="Café ambience" loading="lazy" />
+        </div>
+        <div class="about-text reveal">
+          <h2>Our Story, <em>Whisked with Love</em></h2>
+          <p>Born from a simple obsession — the perfect pasta twirl, the crispiest loaded fries, the warmest cup of coffee — Zucra &amp; Whisk is where culinary craft meets a cozy corner you'll never want to leave.</p>
+          <p>Every dish is hand-crafted, every ingredient thoughtfully sourced, and every visit designed to feel like a warm hug. Because here, it's truly not just food — it's a Zucra mood.</p>
+          <div class="about-stats">
+            <div class="stat"><h3 class="counter" data-target="50">0</h3><p>Signature Dishes</p></div>
+            <div class="stat"><h3 class="counter" data-target="2">0</h3><p>Locations</p></div>
+            <div class="stat"><h3 class="counter" data-target="1000">0</h3><p>Happy Guests</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section menu" id="menu">
+    <div class="container">
+      <p class="section-subtitle">Crafted with Care</p>
+      <h2 class="section-title">Our Signature Menu</h2>
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" data-filter="all">All</button>
+        <button class="menu-tab" data-filter="pasta">Pasta</button>
+        <button class="menu-tab" data-filter="fries">Loaded Fries</button>
+        <button class="menu-tab" data-filter="burgers">Burgers</button>
+        <button class="menu-tab" data-filter="coffee">Coffee</button>
+        <button class="menu-tab" data-filter="desserts">Desserts</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section why">
+    <div class="container">
+      <p class="section-subtitle">The Zucra Difference</p>
+      <h2 class="section-title">Why Zucra &amp; Whisk?</h2>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🌿</div><h3>Fresh Ingredients</h3><p>Locally sourced, seasonal produce in every dish we serve.</p></div>
+        <div class="why-card"><div class="why-icon">👨‍🍳</div><h3>Artisanal Craft</h3><p>Hand-rolled pasta &amp; slow-simmered sauces, made from scratch daily.</p></div>
+        <div class="why-card"><div class="why-icon">☕</div><h3>Cozy Ambience</h3><p>Warm corners, soft light, and the perfect playlist for your mood.</p></div>
+        <div class="why-card"><div class="why-icon">💛</div><h3>Made with Love</h3><p>Every plate is a little piece of our heart, served fresh to yours.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <p class="section-subtitle">A Feast for the Eyes</p>
+      <h2 class="section-title">From Our Instagram</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80" alt="Pasta dish" loading="lazy" /><div class="gallery-overlay"><span>Artisanal Pasta</span></div></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80" alt="Loaded fries" loading="lazy" /><div class="gallery-overlay"><span>Loaded Fries</span></div></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Burger" loading="lazy" /><div class="gallery-overlay"><span>Gourmet Burgers</span></div></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee" loading="lazy" /><div class="gallery-overlay"><span>Specialty Coffee</span></div></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" alt="Dessert" loading="lazy" /><div class="gallery-overlay"><span>Handcrafted Desserts</span></div></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Café vibe" loading="lazy" /><div class="gallery-overlay"><span>Café Vibes</span></div></div>
+      </div>
+      <div class="gallery-cta">
+        <a href="https://instagram.com/zucraandwhisk" target="_blank" rel="noopener" class="btn btn-primary">Follow @zucraandwhisk →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials">
+    <div class="container">
+      <p class="section-subtitle">What Our Guests Say</p>
+      <h2 class="section-title">Love Letters to Zucra</h2>
+      <div class="testimonial-slider" id="testimonialSlider">
+        <div class="testimonial active">
+          <p class="testimonial-quote">"The pasta here genuinely changed my mood. Cozy vibes, incredible food — this is my new favourite spot in Islamabad."</p>
+          <p class="testimonial-author">Ayesha Khan</p>
+          <p class="testimonial-role">Islamabad · Regular</p>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-quote">"Those loaded fries are dangerously good. And the coffee? Perfect. Zucra &amp; Whisk never misses."</p>
+          <p class="testimonial-author">Hamza Ali</p>
+          <p class="testimonial-role">Rawalpindi · Foodie</p>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-quote">"Every visit feels like a warm hug. The ambience, the food, the little details — it's truly a Zucra mood."</p>
+          <p class="testimonial-author">Sana Malik</p>
+          <p class="testimonial-role">Islamabad · First-timer</p>
+        </div>
+      </div>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="section locations" id="locations">
+    <div class="container">
+      <p class="section-subtitle">Come Say Hi</p>
+      <h2 class="section-title">Find Us</h2>
+      <div class="location-grid">
+        <div class="location-card reveal">
+          <h3>Rawalpindi Branch</h3>
+          <span class="location-city">Rawalpindi</span>
+          <div class="location-detail"><span class="ico">📍</span><p>Shop 12, Bahria Town Phase 4, Rawalpindi</p></div>
+          <div class="location-detail"><span class="ico">🕒</span><p>Mon – Sun · 11:00 AM – 11:00 PM</p></div>
+          <div class="location-detail"><span class="ico">📞</span><p>+92 300 1234567</p></div>
+          <a href="#" class="location-btn">Get Directions →</a>
+        </div>
+        <div class="location-card reveal">
+          <h3>Islamabad Branch</h3>
+          <span class="location-city">Islamabad</span>
+          <div class="location-detail"><span class="ico">📍</span><p>Plot 8, F-7 Markaz, Islamabad</p></div>
+          <div class="location-detail"><span class="ico">🕒</span><p>Mon – Sun · 11:00 AM – 12:00 AM</p></div>
+          <div class="location-detail"><span class="ico">📞</span><p>+92 300 7654321</p></div>
+          <a href="#" class="location-btn">Get Directions →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h2>Reserve Your <em>Zucra Moment</em></h2>
+          <p>Book a table, plan a private event, or just say hello. We can't wait to host you.</p>
+          <div class="contact-item"><div class="ico">📞</div><div><p>Call Us</p><p>+92 300 1234567</p></div></div>
+          <div class="contact-item"><div class="ico">✉️</div><div><p>Email</p><p>hello@zucraandwhisk.com</p></div></div>
+          <div class="contact-item"><div class="ico">📸</div><div><p>Instagram</p><p>@zucraandwhisk</p></div></div>
+          <div class="contact-item"><div class="ico">💬</div><div><p>WhatsApp</p><p>+92 300 1234567</p></div></div>
+        </div>
+        <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Name</label><input type="text" placeholder="Your name" required /></div>
+            <div class="form-group"><label>Phone</label><input type="tel" placeholder="0300 1234567" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Date</label><input type="date" required /></div>
+            <div class="form-group"><label>Guests</label><input type="number" placeholder="2" min="1" required /></div>
+          </div>
+          <div class="form-group"><label>Message</label><textarea rows="3" placeholder="Any special requests?"></textarea></div>
+          <button type="submit" class="form-submit">Reserve Table →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">Zucra <span>&amp;</span> Whisk</a>
+          <p>Not Just Food. A Zucra Mood. Crafted with love in Rawalpindi &amp; Islamabad.</p>
+          <a href="https://instagram.com/zucraandwhisk" target="_blank" rel="noopener" class="footer-social">📸 @zucraandwhisk</a>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <ul>
+            <li><a href="#locations">Rawalpindi</a></li>
+            <li><a href="#locations">Islamabad</a></li>
+            <li><a href="#contact">Reservations</a></li>
+            <li><a href="#contact">Private Events</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <ul>
+            <li><a href="#">Mon – Sun</a></li>
+            <li><a href="#">11:00 AM – 11:00 PM</a></li>
+            <li><a href="#">Rawalpindi</a></li>
+            <li><a href="#">11:00 AM – 12:00 AM</a></li>
+            <li><a href="#">Islamabad</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Zucra &amp; Whisk Café. All rights reserved.</p>
+        <p>Made with 💛 in Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" aria-label="Back to top">↑</button>
+
+  <script>
+    /* ---------- PRELOADER ---------- */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+      }, 700);
+    });
+
+    /* ---------- NAVBAR SCROLL ---------- */
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+        backToTop.classList.add('visible');
+      } else {
+        navbar.classList.remove('scrolled');
+        backToTop.classList.remove('visible');
+      }
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ---------- MOBILE MENU ---------- */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    /* ---------- MENU DATA ---------- */
+    const menuItems = [
+      { cat: 'pasta', name: 'Truffle Alfredo Pasta', desc: 'Hand-rolled fettuccine in creamy truffle alfredo, topped with parmesan.', price: 'Rs. 1,250', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80' },
+      { cat: 'pasta', name: 'Spicy Arrabbiata', desc: 'Penne in a fiery tomato-garlic sauce with fresh basil & chili flakes.', price: 'Rs. 1,050', img: 'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600&q=80' },
+      { cat: 'fries', name: 'Signature Loaded Fries', desc: 'Crispy fries loaded with cheese sauce, jalapeños, herbs & our secret drizzle.', price: 'Rs. 850', img: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80' },
+      { cat: 'fries', name: 'Chicken Tikka Fries', desc: 'Golden fries topped with smoky tikka chicken, mint mayo & onions.', price: 'Rs. 950', img: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?w=600&q=80' },
+      { cat: 'burgers', name: 'Zucra Signature Burger', desc: 'Juicy beef patty, caramelized onions, aged cheddar & house sauce.', price: 'Rs. 1,150', img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80' },
+      { cat: 'burgers', name: 'Crispy Chicken Burger', desc: 'Buttermilk-fried chicken, slaw, pickles & spicy honey mayo.', price: 'Rs. 1,050', img: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=600&q=80' },
+      { cat: 'coffee', name: 'Signature Zucra Latte', desc: 'Espresso, steamed milk, caramel & a whisper of cinnamon.', price: 'Rs. 650', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80' },
+      { cat: 'coffee', name: 'Iced Spanish Latte', desc: 'Bold espresso, condensed milk & ice — smooth, sweet, irresistible.', price: 'Rs. 700', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80' },
+      { cat: 'desserts', name: 'Molten Chocolate Cake', desc: 'Warm gooey chocolate cake with a scoop of vanilla bean ice cream.', price: 'Rs. 800', img: 'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80' },
+      { cat: 'desserts', name: 'Classic Tiramisu', desc: 'Coffee-soaked ladyfingers, mascarpone cream & cocoa dust.', price: 'Rs. 750', img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80' },
+    ];
+
+    const menuGrid = document.getElementById('menuGrid');
+    function renderMenu(filter = 'all') {
+      menuGrid.innerHTML = '';
+      const filtered = filter === 'all' ? menuItems : menuItems.filter(item => item.cat === filter);
+      filtered.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'menu-card';
+        card.innerHTML = `
+          <div class="menu-card-img"><img src="${item.img}" alt="${item.name}" loading="lazy" /></div>
+          <div class="menu-card-body">
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <div class="price-row">
+              <span class="price">${item.price}</span>
+              <a href="#contact" class="menu-order-btn">Order →</a>
+            </div>
+          </div>
+        `;
+        menuGrid.appendChild(card);
+        setTimeout(() => card.classList.add('show'), 60 * i);
+      });
+    }
+    renderMenu();
+
+    /* ---------- MENU TABS ---------- */
+    document.getElementById('menuTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.menu-tab');
+      if (!tab) return;
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderMenu(tab.dataset.filter);
+    });
+
+    /* ---------- TESTIMONIAL SLIDER ---------- */
+    const testimonials = document.querySelectorAll('.testimonial');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentSlide = 0;
+
+    testimonials.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function goToSlide(index) {
+      testimonials[currentSlide].classList.remove('active');
+      dotsContainer.children[currentSlide].classList.remove('active');
+      currentSlide = index;
+      testimonials[currentSlide].classList.add('active');
+      dotsContainer.children[currentSlide].classList.add('active');
+    }
+    setInterval(() => {
+      goToSlide((currentSlide + 1) % testimonials.length);
+    }, 5000);
+
+    /* ---------- SCROLL REVEAL ---------- */
+    const revealEls = document.querySelectorAll('.reveal, .why-card');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible', 'show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* ---------- COUNTER ANIMATION ---------- */
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const counter = entry.target;
+          const target = +counter.dataset.target;
+          const suffix = target >= 1000 ? '+' : (target === 2 ? '' : '+');
+          let current = 0;
+          const increment = target / 60;
+          const update = () => {
+            current += increment;
+            if (current < target) {
+              counter.textContent = Math.ceil(current) + (target >= 1000 ? '+' : '');
+              requestAnimationFrame(update);
+            } else {
+              counter.textContent = target + suffix;
+            }
+          };
+          update();
+          counterObserver.unobserve(counter);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    /* ---------- CONTACT FORM ---------- */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      const original = btn.textContent;
+      btn.textContent = 'Reserved! ✓';
+      btn.style.background = '#8A9A7B';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        e.target.reset();
+      }, 2500);
+    }
+
+    /* ---------- ACTIVE NAV LINK ON SCROLL ---------- */
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) current = section.id;
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.style.color = link.getAttribute('href') === '#' + current ? 'var(--terracotta)' : '';
+      });
+    });
+  </script>
+</body>
+</html>
